@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Logo Resmi Puskesmas">
+  <defs>
+    <linearGradient id="pkGreen" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="55%" stop-color="#059669"/>
+      <stop offset="100%" stop-color="#047857"/>
+    </linearGradient>
+    <linearGradient id="pkLight" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#34D399"/>
+      <stop offset="100%" stop-color="#0D9488"/>
+    </linearGradient>
+  </defs>
+  <!-- Segi Enam Luar Puskesmas (Kemenkes RI Style) -->
+  <polygon points="60,4 110,32 110,88 60,116 10,88 10,32" fill="url(#pkGreen)" stroke="#065F46" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- Garis Segi Enam Dalam Putih -->
+  <polygon points="60,11 103,35.5 103,84.5 60,109 17,84.5 17,35.5" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round" opacity="0.92"/>
+  <!-- Irisan Daun / Kesehatan di Belakang Palang -->
+  <path d="M60 22 C74 30 85 45 85 60 C85 78 73 92 60 98 C47 92 35 78 35 60 C35 45 46 30 60 22 Z" fill="url(#pkLight)" opacity="0.45"/>
+  <!-- Palang Kesehatan Putih -->
+  <rect x="51" y="31" width="18" height="58" rx="3.5" fill="#FFFFFF"/>
+  <rect x="31" y="51" width="58" height="18" rx="3.5" fill="#FFFFFF"/>
+  <!-- Aksen Garis Detak Jantung (Modern Medical Touch) -->
+  <polyline points="36,60 48,60 53,52 58,69 64,49 69,60 84,60" fill="none" stroke="#059669" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

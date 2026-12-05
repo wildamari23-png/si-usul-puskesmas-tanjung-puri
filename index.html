@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0D9488" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="description" content="Sistem Informasi Usulan Pengadaan Barang & Jasa serta Belanja Modal — UPTD Puskesmas Tanjung Puri, Kabupaten Sintang" />
+  <title>SI-USUL | UPTD Puskesmas Tanjung Puri — Kab. Sintang</title>
+
+  <link rel="icon" type="image/svg+xml" href="./assets/logo-puskesmas.svg" />
+  <link rel="manifest" href="./manifest.json" />
+
+  <!-- Modern Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="./css/styles.css" />
+
+  <!-- Icons, Charts, Real Excel (.xlsx), PDF, Confetti -->
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.4/dist/jspdf.plugin.autotable.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js" defer></script>
+</head>
+<body>
+  <!-- Toast Notifications Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Animated Action Feedback Overlay -->
+  <div id="action-overlay" class="action-overlay hidden">
+    <div class="action-overlay-card">
+      <div class="action-check-circle" id="action-overlay-icon">
+        <i data-lucide="check" width="34" height="34"></i>
+      </div>
+      <h3 id="action-overlay-title" style="margin:0 0 6px;font-size:1.15rem;font-weight:800;">Berhasil!</h3>
+      <p id="action-overlay-desc" style="margin:0;font-size:0.86rem;color:#475569;"></p>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       LOGIN SCREEN
+       ====================================================================== -->
+  <section id="login-screen" class="login-page">
+    <div class="login-bg-shapes" aria-hidden="true">
+      <div class="bg-orb bg-orb-1"></div>
+      <div class="bg-orb bg-orb-2"></div>
+    </div>
+
+    <div class="login-shell">
+      <!-- Left Branding Panel -->
+      <div class="login-brand-panel">
+        <div class="brand-badge-row">
+          <div class="brand-logo-wrap">
+            <img src="./assets/logo-puskesmas.svg" alt="Logo UPTD Puskesmas Tanjung Puri" class="js-brand-logo" />
+          </div>
+          <div>
+            <div class="brand-gov-tag">Pemerintah Kabupaten Sintang • Dinas Kesehatan</div>
+            <div class="brand-title">UPTD Puskesmas Tanjung Puri</div>
+          </div>
+        </div>
+
+        <div class="login-hero-copy">
+          <h2>Sistem Usulan Pengadaan Barang &amp; Jasa</h2>
+          <p>Platform digital modern untuk pengajuan kebutuhan per Poli/Unit yang terkelompok otomatis ke dalam <strong>Belanja Barang &amp; Jasa (Barjas)</strong> dan <strong>Belanja Modal</strong>, terhubung ke Google Sheets.</p>
+        </div>
+
+        <div class="feature-pills">
+          <div class="feature-pill">
+            <i data-lucide="layers" width="18" height="18"></i>
+            <span>Otomatis terkelompok: Barjas &amp; Belanja Modal</span>
+          </div>
+          <div class="feature-pill">
+            <i data-lucide="shield-check" width="18" height="18"></i>
+            <span>Poli cukup usulkan item — Harga diinput Admin</span>
+          </div>
+          <div class="feature-pill">
+            <i data-lucide="file-spreadsheet" width="18" height="18"></i>
+            <span>Download Excel (.xlsx) &amp; PDF Kop Surat Resmi</span>
+          </div>
+          <div class="feature-pill">
+            <i data-lucide="smartphone" width="18" height="18"></i>
+            <span>Nyaman di HP Android &amp; Otomatisasi Notifikasi</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Login Form -->
+      <div class="login-form-panel">
+        <div class="login-form-header">
+          <span class="eyebrow">
+            <i data-lucide="heart-pulse" width="14" height="14"></i>
+            SI-USUL PTP • Tahun Anggaran <span class="js-tahun-anggaran">2026</span>
+          </span>
+          <h1>Masuk ke Aplikasi</h1>
+          <p>Gunakan akun Poli/Unit Anda atau akun Admin Pengadaan untuk mulai.</p>
+        </div>
+
+        <form id="login-form" novalidate>
+          <div class="form-group" style="margin-bottom:16px;">
+            <div class="field-label-row">
+              <label for="login-username" class="field-label">Username Poli / Admin <span class="req-star">*</span></label>
+            </div>
+            <div class="input-icon-wrap">
+              <i data-lucide="user" width="18" height="18" class="input-prefix-icon"></i>
+              <input type="text" id="login-username" class="form-control" placeholder="Contoh: poli_umum atau admin" autocomplete="username" required />
+            </div>
+            <div class="field-help">
+              <i data-lucide="info" width="14" height="14" style="flex-shrink:0;margin-top:2px;color:#0D9488;"></i>
+              <span>Masukkan username sesuai poli Anda (huruf kecil tanpa spasi, misal: <strong>poli_umum</strong>, <strong>poli_gigi</strong>, <strong>farmasi</strong>, atau <strong>admin</strong>).</span>
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-bottom:20px;">
+            <div class="field-label-row">
+              <label for="login-password" class="field-label">Kata Sandi <span class="req-star">*</span></label>
+            </div>
+            <div class="input-icon-wrap">
+              <i data-lucide="lock" width="18" height="18" class="input-prefix-icon"></i>
+              <input type="password" id="login-password" class="form-control" placeholder="Masukkan kata sandi" autocomplete="current-password" required style="padding-right:44px;" />
+              <button type="button" id="toggle-password-btn" class="input-suffix-btn" aria-label="Tampilkan sandi">
+                <i data-lucide="eye" width="18" height="18"></i>
+              </button>
+            </div>
+            <div class="field-help">
+              <i data-lucide="key-round" width="14" height="14" style="flex-shrink:0;margin-top:2px;color:#0D9488;"></i>
+              <span>Hubungi Admin Pengadaan Puskesmas Tanjung Puri apabila lupa kata sandi unit Anda.</span>
+            </div>
+          </div>
+
+          <button type="submit" id="login-submit-btn" class="btn btn-primary" style="width:100%;font-size:0.96rem;">
+            <i data-lucide="log-in" width="18" height="18"></i>
+            <span>Masuk Sekarang</span>
+          </button>
+        </form>
+
+        <!-- Quick Demo Login Helper (Hidden automatically if desired) -->
+        <div class="demo-quick-box" id="demo-quick-box">
+          <div class="demo-quick-title">
+            <i data-lucide="sparkles" width="14" height="14" style="color:#0D9488;"></i>
+            <span>Akses Cepat Uji Coba (1 Klik Isi Akun):</span>
+          </div>
+          <div class="demo-chips">
+            <button type="button" class="demo-chip admin-chip" data-demo-user="admin" data-demo-pass="admin123">👑 Admin Pengadaan</button>
+            <button type="button" class="demo-chip" data-demo-user="poli_umum" data-demo-pass="poli123">🩺 Poli Umum</button>
+            <button type="button" class="demo-chip" data-demo-user="poli_gigi" data-demo-pass="poli123">🦷 Poli Gigi</button>
+            <button type="button" class="demo-chip" data-demo-user="farmasi" data-demo-pass="poli123">💊 Farmasi</button>
+            <button type="button" class="demo-chip" data-demo-user="laboratorium" data-demo-pass="poli123">🔬 Laboratorium</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       MAIN APPLICATION SHELL
+       ====================================================================== -->
+  <div id="app-shell" class="app-shell hidden">
+    <!-- Mobile Drawer Overlay -->
+    <div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="sidebar" aria-label="Menu Utama">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <img src="./assets/logo-puskesmas.svg" alt="Logo Puskesmas" class="js-brand-logo" />
+        </div>
+        <div class="sidebar-brand-text">
+          <h2>SI-USUL PTP</h2>
+          <span>Puskesmas Tanjung Puri • Sintang</span>
+        </div>
+      </div>
+
+      <div class="sidebar-user-card">
+        <div id="sidebar-avatar" class="user-avatar">PU</div>
+        <div class="user-meta">
+          <strong id="sidebar-user-name">Poli Umum</strong>
+          <span id="sidebar-user-role" class="role-pill">Unit / Poli</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebar-nav">
+        <div class="nav-section-label">Menu Utama</div>
+        <button type="button" class="nav-item active" data-view="dashboard">
+          <i data-lucide="layout-dashboard" width="19" height="19"></i>
+          <span>Dashboard</span>
+        </button>
+        <button type="button" class="nav-item" data-view="form">
+          <i data-lucide="plus-circle" width="19" height="19"></i>
+          <span id="nav-form-label">Buat Usulan Baru</span>
+        </button>
+        <button type="button" class="nav-item" data-view="usulan">
+          <i data-lucide="clipboard-list" width="19" height="19"></i>
+          <span>Daftar Usulan</span>
+          <span class="nav-badge" id="badge-total-usulan">0</span>
+        </button>
+        <button type="button" class="nav-item" data-view="export">
+          <i data-lucide="file-down" width="19" height="19"></i>
+          <span>Export PDF &amp; Excel</span>
+        </button>
+        <button type="button" class="nav-item" data-view="notifikasi">
+          <i data-lucide="bell" width="19" height="19"></i>
+          <span>Notifikasi</span>
+          <span class="nav-badge alert hidden" id="badge-notif-sidebar">0</span>
+        </button>
+
+        <!-- Admin Only Section -->
+        <div id="admin-nav-section" class="hidden">
+          <div class="nav-section-label">Administrasi &amp; Automasi</div>
+          <button type="button" class="nav-item" data-view="pricing">
+            <i data-lucide="badge-dollar-sign" width="19" height="19"></i>
+            <span>Input Harga Barang</span>
+            <span class="nav-badge alert hidden" id="badge-unpriced">0</span>
+          </button>
+          <button type="button" class="nav-item" data-view="users">
+            <i data-lucide="users" width="19" height="19"></i>
+            <span>Akun Poli &amp; Admin</span>
+          </button>
+          <button type="button" class="nav-item" data-view="settings">
+            <i data-lucide="settings" width="19" height="19"></i>
+            <span>Google Sheet &amp; Automasi</span>
+          </button>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div id="sync-status-pill" class="sync-pill" title="Status Koneksi Database">
+          <span class="sync-dot"></span>
+          <span id="sync-status-text">Mode Lokal (Demo)</span>
+        </div>
+        <button type="button" id="logout-btn" class="btn btn-danger btn-sm" style="width:100%;">
+          <i data-lucide="log-out" width="16" height="16"></i>
+          <span>Keluar Akun</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-area">
+      <!-- Topbar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" id="mobile-menu-btn" class="btn btn-icon mobile-menu-btn" aria-label="Buka Menu">
+            <i data-lucide="menu" width="20" height="20"></i>
+          </button>
+          <div class="topbar-title-group">
+            <h1 id="topbar-title">Dashboard Usulan</h1>
+            <p id="topbar-subtitle">UPTD Puskesmas Tanjung Puri, Kabupaten Sintang</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <button type="button" id="sync-now-btn" class="btn btn-secondary btn-sm" title="Sinkronisasi Data">
+            <i data-lucide="refresh-cw" width="15" height="15" id="sync-icon"></i>
+            <span class="hide-xs">Sinkron</span>
+          </button>
+
+          <div class="icon-btn-wrap">
+            <button type="button" id="topbar-notif-btn" class="btn btn-secondary btn-icon" aria-label="Notifikasi">
+              <i data-lucide="bell" width="19" height="19" id="topbar-bell-icon"></i>
+            </button>
+            <span id="topbar-notif-badge" class="notif-dot-badge hidden">0</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Dynamic View Container -->
+      <main id="view-container" class="content-container"></main>
+    </div>
+
+    <!-- Android Bottom Navigation Bar -->
+    <nav class="android-bottom-nav" aria-label="Navigasi Mobile">
+      <button type="button" class="bnav-btn active" data-view="dashboard">
+        <i data-lucide="home" width="21" height="21"></i>
+        <span>Beranda</span>
+      </button>
+      <button type="button" class="bnav-btn" data-view="usulan">
+        <i data-lucide="clipboard-list" width="21" height="21"></i>
+        <span>Usulan</span>
+      </button>
+      <button type="button" class="bnav-btn bnav-center" data-view="form" aria-label="Buat Usulan Baru">
+        <span class="bnav-fab">
+          <i data-lucide="plus" width="26" height="26"></i>
+        </span>
+        <span>Ajukan</span>
+      </button>
+      <button type="button" class="bnav-btn" data-view="export">
+        <i data-lucide="file-down" width="21" height="21"></i>
+        <span>Export</span>
+      </button>
+      <button type="button" class="bnav-btn" data-view="notifikasi">
+        <i data-lucide="bell" width="21" height="21"></i>
+        <span>Notif</span>
+        <span id="bnav-notif-badge" class="bnav-badge hidden">0</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Reusable Dynamic Modal -->
+  <div id="modal-root"></div>
+
+  <!-- Application Scripts -->
+  <script src="./js/config.js" defer></script>
+  <script src="./js/data-service.js" defer></script>
+  <script src="./js/export-excel.js" defer></script>
+  <script src="./js/export-pdf.js" defer></script>
+  <script src="./js/app.js" defer></script>
+</body>
+</html>

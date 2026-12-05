@@ -1,0 +1,19 @@
+{
+  "name": "SI-USUL UPTD Puskesmas Tanjung Puri",
+  "short_name": "SI-USUL PTP",
+  "description": "Aplikasi Usulan Pengadaan Barang & Jasa serta Belanja Modal - UPTD Puskesmas Tanjung Puri, Kabupaten Sintang",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#F0FDFA",
+  "theme_color": "#0D9488",
+  "lang": "id-ID",
+  "icons": [
+    {
+      "src": "./assets/logo-puskesmas.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
